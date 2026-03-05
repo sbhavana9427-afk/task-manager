@@ -1,17 +1,24 @@
-# Task Manager (MongoDB CRUD)
+# Task Manager 🚀
 
-This is a simple Task Manager project built using:
-
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
+A simple Task Manager application built using **Node.js, Express, and MongoDB** that performs full **CRUD operations**.
 
 ## Features
 
-- Create Task
-- View Tasks
-- Update Task
-- Delete Task
-- Filter Queries
+- Create tasks
+- View tasks
+- Update tasks
+- Delete tasks
+- MongoDB database integration
+- REST API using Express.js
 
+## Technologies Used
+
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- HTML
+- CSS
+- JavaScript
+
+## Project Structure
