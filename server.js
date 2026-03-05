@@ -10,38 +10,40 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
 
-// ✅ Direct MongoDB URI (since .env is not working)
+// MongoDB URI
 const MONGO_URI = "mongodb+srv://Bhavana:Tokki94@cluster0.cycrvzf.mongodb.net/taskmanager?retryWrites=true&w=majority";
 
+// Connect MongoDB
 mongoose.connect(MONGO_URI)
-  .then(() => console.log("✅ MongoDB Connected"))
-  .catch(err => console.log("❌ MongoDB Error:", err));
+.then(() => console.log("✅ MongoDB Connected"))
+.catch((err) => console.log("❌ MongoDB Error:", err));
 
-// Test route
+// Test Route
 app.get("/", (req, res) => {
   res.send("Task Manager Server Running 🚀");
 });
 
-// =============== CRUD ROUTES ===============
+
+// ================= CRUD ROUTES =================
 
 // CREATE Task
 app.post("/tasks", async (req, res) => {
   try {
-    const newTask = new Task(req.body);
-    const savedTask = await newTask.save();
+    const task = new Task(req.body);
+    const savedTask = await task.save();
     res.status(201).json(savedTask);
-  } catch (err) {
-    res.status(400).json({ error: err.message });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
   }
 });
 
-// GET All Tasks
+// READ All Tasks
 app.get("/tasks", async (req, res) => {
   try {
     const tasks = await Task.find().sort({ createdAt: -1 });
     res.json(tasks);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
   }
 });
 
@@ -54,8 +56,8 @@ app.put("/tasks/:id", async (req, res) => {
       { new: true }
     );
     res.json(updatedTask);
-  } catch (err) {
-    res.status(400).json({ error: err.message });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
   }
 });
 
@@ -63,12 +65,14 @@ app.put("/tasks/:id", async (req, res) => {
 app.delete("/tasks/:id", async (req, res) => {
   try {
     await Task.findByIdAndDelete(req.params.id);
-    res.json({ message: "Task deleted" });
-  } catch (err) {
-    res.status(400).json({ error: err.message });
+    res.json({ message: "Task Deleted Successfully" });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
   }
 });
 
-// Start server
+// Start Server
 const PORT = 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
+});
