@@ -1,4 +1,3 @@
-require("dotenv").config(); // Load .env variables
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -11,15 +10,17 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
 
-// MongoDB connection from environment variable
-const MONGO_URI = process.env.MONGO_URI;
+// ✅ Direct MongoDB URI (since .env is not working)
+const MONGO_URI = "mongodb+srv://Bhavana:Tokki94@cluster0.cycrvzf.mongodb.net/taskmanager?retryWrites=true&w=majority";
 
 mongoose.connect(MONGO_URI)
   .then(() => console.log("✅ MongoDB Connected"))
   .catch(err => console.log("❌ MongoDB Error:", err));
 
 // Test route
-app.get("/", (req, res) => res.send("Task Manager Server Running 🚀"));
+app.get("/", (req, res) => {
+  res.send("Task Manager Server Running 🚀");
+});
 
 // =============== CRUD ROUTES ===============
 
@@ -47,7 +48,11 @@ app.get("/tasks", async (req, res) => {
 // UPDATE Task
 app.put("/tasks/:id", async (req, res) => {
   try {
-    const updatedTask = await Task.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const updatedTask = await Task.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
     res.json(updatedTask);
   } catch (err) {
     res.status(400).json({ error: err.message });
@@ -64,6 +69,6 @@ app.delete("/tasks/:id", async (req, res) => {
   }
 });
 
-// Start server with dynamic port
-const PORT = process.env.PORT || 5000;
+// Start server
+const PORT = 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
