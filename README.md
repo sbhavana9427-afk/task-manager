@@ -21,4 +21,6 @@ A simple Task Manager application built using **Node.js, Express, and MongoDB** 
 - CSS
 - JavaScript
 
-## Project Structure
+---
+
+Built with ❤️ with the help of CipherSchools
